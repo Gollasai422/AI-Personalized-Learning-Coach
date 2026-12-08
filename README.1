@@ -1,0 +1,332 @@
+# 🎓 AI Personalized Learning Coach
+
+### Learn Smarter. Grow Every Day.
+
+An AI-powered personalized learning platform that helps learners create customized study plans, practice through interactive quizzes, identify weak topics, and track their learning progress.
+
+Built using **Python, Streamlit, Groq API, and SQLite**, this project demonstrates how generative AI can support personalized and interactive learning experiences.
+
+---
+
+## 🌟 Project Overview
+
+Everyone learns at a different pace. Traditional study methods often provide the same learning materials and schedules to every learner, regardless of their goals, current knowledge, or available study time.
+
+The **AI Personalized Learning Coach** addresses this challenge by generating personalized study plans and interactive quizzes based on individual learning preferences.
+
+Learners can define their goals, follow a structured learning plan, evaluate their understanding through quizzes, receive feedback, and monitor their progress through a dashboard.
+
+The application combines AI-generated learning content with Python-based quiz evaluation and SQLite database storage.
+
+---
+
+## ✨ Key Features
+
+### 📚 1. Personalized Learning Plans
+- Create learning plans based on the learner's selected subject.
+- Set individual learning goals and current skill levels.
+- Specify the target learning duration and daily study time.
+- Generate structured, day-wise study schedules using AI.
+- Organize learning objectives, activities, and estimated study time.
+
+### 🧠 2. AI-Powered Interactive Quizzes
+- Generate quizzes for selected learning topics.
+- Practice using multiple-choice questions.
+- Evaluate answers using Python-based scoring.
+- Display quiz results and explanations.
+- Reinforce understanding through interactive practice.
+
+### 🎯 3. Weak Topic Identification
+- Analyze quiz performance to identify topics that need improvement.
+- Recommend topics for additional practice.
+- Help learners focus their time on areas where they need more understanding.
+
+### 📈 4. Learning Progress Dashboard
+- Review quiz performance and learning activity.
+- Track recorded quiz attempts and scores.
+- View available progress information.
+- Use performance insights to guide future study sessions.
+
+### 💾 5. SQLite Database Integration
+- Store learner information and learning plans.
+- Save quiz attempts and performance records.
+- Maintain learning progress locally.
+- Retrieve previously stored information from the database.
+
+### 🎨 6. Modern Website Interface
+- Streamlit-based interactive web application.
+- Custom CSS styling with a modern purple-themed design.
+- Gradient hero section and feature cards.
+- Hover animations and interactive buttons.
+- Responsive styling for different screen sizes.
+- Improved text visibility and readable form controls.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Application logic and backend development |
+| Streamlit | Interactive web application interface |
+| Groq API | AI-generated learning plans and quiz content |
+| SQLite | Local database and progress storage |
+| HTML | Markup embedded in the interface |
+| CSS | Website styling, layouts, colors, and hover effects |
+| python-dotenv | Loading environment variables securely |
+| Git | Version control |
+| GitHub | Source code hosting and project collaboration |
+
+---
+
+## 🏗️ Project Architecture
+
+The application separates its main responsibilities into individual Python modules.
+
+```text
+AI-Personalized-Learning-Coach/
+│
+├── app.py
+├── ai_service.py
+├── database.py
+├── learning_plan.py
+├── quiz_manager.py
+├── style.css
+├── test_ai_service.py
+├── test_api.py
+├── requirements.txt
+├── .env
+├── .gitignore
+└── learning_coach.db
+```
+
+**Note:** `.env`, `learning_coach.db`, and the virtual environment are local files and should not be committed to GitHub. The tree above illustrates the development environment, not the expected contents of the public repository.
+
+### Module Responsibilities
+
+- **`app.py`** — Main Streamlit application, navigation, learner setup, study plan, quizzes, and dashboard.
+- **`ai_service.py`** — Handles communication with the Groq API and AI-generated content.
+- **`database.py`** — Creates and manages SQLite database operations.
+- **`learning_plan.py`** — Supports the generation and organization of personalized study plans.
+- **`quiz_manager.py`** — Handles quiz management, answer evaluation, scoring, and feedback.
+- **`style.css`** — Defines the website's appearance, responsive styling, and hover effects.
+- **`test_ai_service.py`** — Tests related to AI service functionality.
+- **`test_api.py`** — API-related tests.
+- **`requirements.txt`** — Python dependency list.
+- **`.env`** — Local environment configuration for the API key; never publish secrets.
+- **`.gitignore`** — Excludes private configuration and unnecessary local files.
+- **`learning_coach.db`** — Local SQLite database created by the application.
+
+---
+
+## ⚙️ How It Works
+
+1. **Learner setup:** The learner enters a subject, learning goal, current skill level, target duration, and daily study availability.
+2. **AI plan generation:** The application sends the relevant learning information to the Groq API to generate a personalized study plan.
+3. **Structured learning:** The learner accesses the day-wise plan and selects topics to study.
+4. **Quiz practice:** The application generates questions for the selected topic.
+5. **Performance evaluation:** Python evaluates submitted answers and calculates the quiz score.
+6. **Personalized feedback:** The learner receives explanations and recommendations for topics requiring more practice.
+7. **Progress tracking:** Quiz attempts and other supported learning information are saved in SQLite for dashboard review.
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally on your computer.
+
+### Prerequisites
+
+Install the following before starting:
+
+- Python 3.10 or a compatible version supported by your dependencies.
+- Git.
+- A GitHub account (optional for local execution).
+- A Groq API key.
+
+### 1. Clone the Repository
+
+Open a terminal and run:
+
+```bash
+git clone https://github.com/Gollasai422/AI-Personalized-Learning-Coach.git
+```
+
+Navigate into the project folder:
+
+```bash
+cd AI-Personalized-Learning-Coach
+```
+
+### 2. Create a Virtual Environment
+
+On Windows:
+
+```powershell
+python -m venv .venv
+```
+
+Activate it:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, you can use Command Prompt and run:
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+### 3. Install Dependencies
+
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure the Groq API Key
+
+Create a file named `.env` in the project root directory.
+
+Add the following configuration:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+Replace `your_groq_api_key_here` with your own Groq API key.
+
+Get an API key from the official Groq Console:
+
+https://console.groq.com/
+
+**Security warning:** Never upload your real API key to GitHub, include it in screenshots, or share it publicly. Keep `.env` in `.gitignore`.
+
+### 5. Run the Application
+
+Start the Streamlit application:
+
+```bash
+python -m streamlit run app.py
+```
+
+Streamlit will provide a local URL, typically:
+
+```text
+http://localhost:8501
+```
+
+Open the URL in your browser to use the application.
+
+---
+
+## 🔐 Environment Variables
+
+The application uses environment variables to protect sensitive configuration.
+
+| Variable | Description |
+|---|---|
+| `GROQ_API_KEY` | API key used to authenticate Groq API requests |
+
+Keep credentials in your local `.env` file. Do not hardcode API keys in Python source files.
+
+---
+
+## 🧪 Testing
+
+The project includes test files for AI service and API-related functionality.
+
+To run the tests, install the development dependencies required by your tests, then run:
+
+```bash
+python -m pytest
+```
+
+If `pytest` is not installed, install it with:
+
+```bash
+pip install pytest
+```
+
+Some tests may require a valid API configuration or internet access, depending on how they are implemented.
+
+---
+
+## 💡 Example Use Case
+
+A learner wants to improve their Python programming skills within seven days.
+
+They can:
+
+1. Select Python as the subject.
+2. Define a learning goal, such as understanding Python fundamentals.
+3. Choose their current skill level.
+4. Set a seven-day target and daily study availability.
+5. Generate a personalized study plan.
+6. Practice quizzes for individual topics.
+7. Review scores, explanations, and areas needing improvement.
+
+The application provides a structured learning workflow that helps the learner study consistently and assess their understanding.
+
+---
+
+## 🔮 Future Enhancements
+
+Potential improvements for future versions include:
+
+- User registration and secure authentication.
+- Cloud database integration.
+- Downloadable study plans and progress reports.
+- Advanced analytics and visual progress charts.
+- Flashcards and spaced-repetition practice.
+- More quiz question types and difficulty levels.
+- Personalized recommendations based on historical performance.
+- Learning streaks, achievements, and gamification.
+- Deployment to a public cloud hosting platform.
+- Support for multiple languages and learning resources.
+
+These are proposed enhancements and may not be implemented in the current version.
+
+---
+
+## 🎯 Learning Outcomes
+
+This project provides practical experience with:
+
+- Building AI-powered applications using Python.
+- Integrating a generative AI API.
+- Designing interactive web applications with Streamlit.
+- Creating and managing a relational database using SQLite.
+- Separating application logic into reusable modules.
+- Implementing quiz scoring and feedback workflows.
+- Styling web interfaces with custom CSS.
+- Managing source code with Git and GitHub.
+- Configuring environment variables and protecting API credentials.
+
+---
+
+## 👨‍💻 Author
+
+**Sai**
+
+GitHub: [@Gollasai422](https://github.com/Gollasai422)
+
+Project Repository: [AI Personalized Learning Coach](https://github.com/Gollasai422/AI-Personalized-Learning-Coach)
+
+---
+
+## 📄 License
+
+A license has not been specified yet. If you plan to make this project open source, consider adding an appropriate license file to the repository.
+
+---
+
+## ⭐ Support
+
+If you find this project useful, consider giving the repository a star on GitHub.
+
+Thank you for exploring the AI Personalized Learning Coach!
+
+**Learn smarter. Practice consistently. Grow every day.**
